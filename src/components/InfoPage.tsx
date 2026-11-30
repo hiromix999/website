@@ -37,7 +37,7 @@ const flyer4PdfSrc = '/images/flyer/第4回AWABOチラシ.pdf';
 
 export const InfoPage: React.FC = () => {
   useEffect(() => {
-    document.title = 'AWABO第4回交流会 開催案内 | 公式サイト';
+    document.title = '阿波市ボードゲーム交流会「AWABO（あわボ！）」公式サイト | 次回1月開催予定';
   }, []);
 
   // FAQ Accordion states
@@ -82,7 +82,7 @@ export const InfoPage: React.FC = () => {
   };
 
   const handleShareSNS = (platform: 'x' | 'line' | 'facebook') => {
-    const text = '【AWABO第4回交流会】11/29(日)13:00〜17:00 阿波市立市場図書館にて開催決定！初心者からボードゲーム好きまで大歓迎🎲 参加費無料・手ぶらOK！';
+    const text = '阿波市ボードゲーム交流会「AWABO（あわボ！）」第4回も32名の皆様と楽しく開催終了🎲 12月はお休みで、次回は1月に開催予定！参加費無料・申込不要・手ぶらOKです✨';
     const url = 'https://awa-bo.com/';
 
     let targetUrl = '';
@@ -96,8 +96,6 @@ export const InfoPage: React.FC = () => {
 
     window.open(targetUrl, '_blank', 'width=600,height=400,noopener,noreferrer');
   };
-
-  const googleCalendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('AWABO第4回交流会')}&dates=20261129T040000Z/20261129T080000Z&details=${encodeURIComponent('【AWABO第4回交流会 開催のお知らせ🎲】\n第4回となるAWABOの開催が決定しました！\n\n初心者の方からボードゲーム好きの方まで、どなたでも気軽に楽しめる交流会です。\n「ルールがわからない」「一人で参加しても大丈夫？」という方もご安心ください。スタッフや参加者の皆で分かりやすくルールを説明しながら遊びます✨\n\n日時：11月29日（日）13:00 〜 17:00\n場所：阿波市立市場図書館\n参加費：無料\n対象：どなたでも（※小学校低学年以下は保護者同伴となります）\n\nルールが簡単なゲームや短時間で盛り上がるゲームをたくさんご用意してお待ちしております。途中参加・途中退出もOKですので、お気軽にお立ち寄りください！\n\n🌐 公式サイト：https://awa-bo.com/\n✉️ メール：info@awa-bo.com\n📷 Instagram：@hironanokamo')}&location=${encodeURIComponent('阿波市立市場図書館（徳島県阿波市市場町市場字上野段212-2）')}`;
 
   const faqData = [
     {
@@ -174,10 +172,10 @@ export const InfoPage: React.FC = () => {
               <div className="p-4 md:px-6 bg-slate-900 text-white flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-2">
                   <span className="bg-[#EAB308] text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-md tracking-wider">
-                    第4回 公式チラシ
+                    第4回 公式チラシ（アーカイブ）
                   </span>
                   <p className="font-extrabold text-xs md:text-sm">
-                    2026年11月29日(日) AWABO第4回交流会
+                    2026年11月29日(日) AWABO第4回交流会（開催終了）
                   </p>
                 </div>
                 <button
@@ -306,7 +304,7 @@ export const InfoPage: React.FC = () => {
                     </div>
                     <h3 className="font-extrabold text-slate-900 text-sm sm:text-base leading-snug">顔見知りが増える</h3>
                     <p className="text-slate-600 text-xs leading-relaxed mt-1">
-                      第2回は46名、第3回は34名が参加。次に会ったとき、声をかけ合える人が増えます。
+                      第2回は46名、第3回は34名、第4回は32名が参加。次に会ったとき、声をかけ合える人が増えます。
                     </p>
                   </div>
                 </div>
@@ -341,19 +339,19 @@ export const InfoPage: React.FC = () => {
             >
               
               <div className="absolute top-0 right-0 bg-[#EAB308] text-slate-950 font-bold px-4 py-1.5 text-xs rounded-bl-2xl tracking-wider shadow">
-                次回開催決定！
+                次回は1月予定！
               </div>
 
               <div className="space-y-1">
                 <span className="text-[10px] font-extrabold uppercase text-[#0D9488] tracking-widest block">NEXT EVENT</span>
-                <h2 className="text-2xl font-black text-slate-900">第4回交流会</h2>
+                <h2 className="text-2xl font-black text-slate-900">次回（第5回）交流会</h2>
                 <p className="text-[11px] font-black text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg flex items-center gap-1.5 mt-1">
-                  <span className="text-sm shrink-0">🎲</span>
-                  <span>初心者からボードゲーム好きまで大歓迎！ルール説明あり・途中参加/退出自由✨</span>
+                  <span className="text-sm shrink-0">🎍</span>
+                  <span>12月はお休み・次回は年明け1月開催予定！決まり次第お知らせします✨</span>
                 </p>
               </div>
 
-              {/* 開催レポートへのリンクバナー */}
+              {/* 第4回開催レポートへのリンクバナー */}
               <Link
                 to="/history"
                 className="block bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-teal-500/10 border border-amber-300/80 hover:border-amber-400 p-3 rounded-2xl transition group cursor-pointer shadow-2xs"
@@ -361,14 +359,14 @@ export const InfoPage: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="bg-amber-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">
-                      開催レポート
+                      第4回レポート
                     </span>
                     <p className="text-xs font-black text-slate-800">
-                      第2回は46名、第3回は34名が参加！
+                      11/29は32名が参加！当日の様子を公開中
                     </p>
                   </div>
-                  <span className="text-xs font-bold text-[#0D9488] flex items-center gap-1 group-hover:translate-x-1 transition">
-                    過去の様子を見る <ArrowRight className="w-3.5 h-3.5" />
+                  <span className="text-xs font-bold text-[#0D9488] flex items-center gap-1 group-hover:translate-x-1 transition shrink-0">
+                    写真・レポートを見る <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
               </Link>
@@ -381,47 +379,45 @@ export const InfoPage: React.FC = () => {
                   <div className="flex items-start gap-3">
                     <Calendar className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-[10px] text-slate-400 leading-none">日時</p>
+                      <p className="text-[10px] text-slate-400 leading-none">次回開催予定</p>
                       <p className="font-extrabold text-slate-900 text-sm md:text-base mt-1">
-                        11月29日（日）13:00〜17:00
+                        2027年1月 開催予定（日程調整中）
                       </p>
                       <p className="text-[11px] text-slate-500 font-bold mt-0.5">
-                        （途中参加・途中退出OK）
+                        ※12月はお休みです。開催決定時に配信登録でお知らせします
                       </p>
                     </div>
                   </div>
-                  <a
-                    href={googleCalendarUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-[11px] px-3.5 py-2 rounded-xl shadow-sm hover:shadow transition-all shrink-0 cursor-pointer"
-                    title="Googleカレンダーに予定を追加"
+                  <button
+                    type="button"
+                    onClick={() => document.getElementById('section-register')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                    className="inline-flex items-center gap-1.5 bg-[#0D9488] hover:bg-teal-700 text-white font-extrabold text-[11px] px-3.5 py-2 rounded-xl shadow-sm hover:shadow transition-all shrink-0 cursor-pointer"
                   >
-                    <Calendar className="w-3.5 h-3.5 text-white" />
-                    <span>Googleカレンダーに追加</span>
-                    <ExternalLink className="w-3 h-3 text-blue-200" />
-                  </a>
+                    <Mail className="w-3.5 h-3.5 text-white" />
+                    <span>開催通知を受け取る</span>
+                  </button>
                 </div>
 
                 {/* 場所 */}
                 <div className="flex items-start gap-3 pt-2 border-t border-slate-100">
                   <MapPin className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                   <div className="flex-1">
-                    <p className="text-[10px] text-slate-400 leading-none">場所</p>
-                    <div className="mt-1">
+                    <p className="text-[10px] text-slate-400 leading-none">開催場所</p>
+                    <p className="font-extrabold text-slate-900 mt-1">
+                      阿波市内の図書館・公民館等（調整中）
+                    </p>
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      ※前回（第4回）は
                       <a
                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('阿波市立市場図書館 徳島県阿波市市場町市場字上野段212-2')}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-extrabold text-slate-900 hover:text-[#0D9488] transition inline-flex items-center gap-1 group underline decoration-[#0D9488]/40 underline-offset-2"
-                        title="Googleマップで場所を開く"
+                        className="font-bold text-[#0D9488] hover:underline ml-1 inline-flex items-center gap-0.5"
                       >
-                        <span>阿波市立市場図書館</span>
-                        <ExternalLink className="w-3.5 h-3.5 text-[#0D9488] group-hover:translate-x-0.5 transition" />
+                        阿波市立市場図書館
+                        <ExternalLink className="w-3 h-3" />
                       </a>
-                    </div>
-                    <p className="text-[11px] text-slate-600 mt-0.5">
-                      徳島県阿波市市場町市場字上野段212-2
+                      で開催しました
                     </p>
                   </div>
                 </div>
@@ -572,38 +568,35 @@ export const InfoPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* ⚠️ 第4回 開催告知 Banner */}
+              {/* 第4回終了＆次回1月予定 Banner */}
               <div className="bg-amber-50/90 border-2 border-amber-400/90 rounded-2.5xl p-5 md:p-6 text-left space-y-3 shadow-xs">
                 <div className="flex items-center gap-2 text-amber-900 font-black text-base md:text-lg">
                   <span className="text-2xl">🎲</span>
-                  <span>【AWABO第4回交流会 開催のお知らせ】</span>
+                  <span>【第4回ありがとうございました＆次回1月開催のお知らせ】</span>
                 </div>
                 <div className="text-slate-800 text-xs md:text-sm font-bold leading-relaxed space-y-2">
                   <p>
-                    第4回となるAWABOの開催が決定しました！
+                    11月29日(日)の第4回AWABOも、32名の皆様にお越しいただき無事に終了いたしました！ありがとうございました😊
                   </p>
                   <p>
-                    初心者の方からボードゲーム好きの方まで、どなたでも気軽に楽しめる交流会です。
-                  </p>
-                  <p>
-                    「ルールがわからない」「一人で参加しても大丈夫？」という方もご安心ください。スタッフや参加者の皆で分かりやすくルールを説明しながら遊びます✨
+                    初心者の方からボードゲーム好きの方まで、どなたでも気軽に楽しめる交流会です。「ルールがわからない」「一人で参加しても大丈夫？」という方も、スタッフや参加者の皆で分かりやすくルールを説明しながら遊びます✨
                   </p>
                   <p className="bg-amber-200/80 text-amber-950 p-2.5 rounded-xl border border-amber-300 font-black text-xs md:text-sm">
-                    ルールが簡単なゲームや短時間で盛り上がるゲームをたくさんご用意してお待ちしております。途中参加・途中退出もOKですので、お気軽にお立ち寄りください！
+                    12月はお休みとなり、年内は第4回が最後でした。次は年明け1月に開催予定です！開催決定のお知らせは配信登録やInstagramでお届けします。
                   </p>
                 </div>
               </div>
 
               <div className="text-xs md:text-sm text-slate-600 font-semibold leading-relaxed bg-teal-50/50 p-4 rounded-2xl border border-teal-100/40 space-y-1.5">
                 <p>
-                  第2回は46名、第3回は雨の中34名の皆様にご来場いただき大盛況でした！ご参加誠にありがとうございました。（
+                  これまで第1回40名、第2回46名、第3回34名、第4回32名（累計152名）の皆様にご来場いただいております！（
                   <Link to="/history" className="text-[#0D9488] font-black underline underline-offset-2 hover:text-teal-800">
-                    過去の開催レポート・履歴一覧はこちら
+                    第4回・過去の開催レポート・履歴一覧はこちら
                   </Link>
                   ）
                 </p>
                 <p>
-                  第4回交流会は<strong>「阿波市立市場図書館」</strong>にて開催いたします！
+                  次回（1月開催予定）の日程・会場は決まり次第、当ページと配信登録・Instagramにてお知らせいたします！
                 </p>
               </div>
 
@@ -619,20 +612,22 @@ export const InfoPage: React.FC = () => {
                       会場
                     </div>
                     <div className="space-y-1 flex-1">
-                      <div>
+                      <p className="font-extrabold text-slate-900 text-base">
+                        阿波市内の図書館・公民館等を予定
+                      </p>
+                      <p className="text-slate-600 text-xs leading-relaxed">
+                        参考：前回（第4回）は
                         <a
                           href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('阿波市立市場図書館 徳島県阿波市市場町市場字上野段212-2')}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-extrabold text-slate-900 hover:text-[#0D9488] text-base inline-flex items-center gap-1.5 group underline decoration-[#0D9488]/40 underline-offset-2 transition"
+                          className="font-extrabold text-[#0D9488] hover:underline mx-1 inline-flex items-center gap-0.5"
                           title="Googleマップで場所を開く"
                         >
                           <span>阿波市立市場図書館</span>
-                          <ExternalLink className="w-4 h-4 text-[#0D9488] group-hover:translate-x-0.5 transition" />
+                          <ExternalLink className="w-3 h-3" />
                         </a>
-                      </div>
-                      <p className="text-slate-600 text-sm">
-                        徳島県阿波市市場町市場字上野段212-2
+                        （徳島県阿波市市場町市場字上野段212-2）で開催しました。
                       </p>
                       <div className="flex flex-wrap items-center gap-2 pt-1">
                         <a
@@ -642,7 +637,7 @@ export const InfoPage: React.FC = () => {
                           className="inline-flex items-center gap-1 text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-extrabold px-2.5 py-1 rounded-xl shadow-2xs transition"
                         >
                           <MapPin className="w-3.5 h-3.5 text-emerald-700" />
-                          <span>Googleマップで開く</span>
+                          <span>市場図書館マップ（参考）</span>
                           <ExternalLink className="w-3 h-3 text-emerald-600" />
                         </a>
                         <span className="text-[10px] bg-slate-100 text-slate-600 border border-slate-200 font-bold px-2.5 py-1 rounded-xl">
@@ -700,9 +695,9 @@ export const InfoPage: React.FC = () => {
                 {/* Right Column (Flyer Showcase) */}
                 <div className="md:col-span-5 space-y-3 flex flex-col items-center border-t border-slate-100 md:border-t-0 pt-5 md:pt-0">
                   <div className="w-full flex items-center justify-between">
-                    <p className="text-slate-500 text-xs font-black">第4回 公式チラシ</p>
-                    <span className="bg-amber-500/15 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-full border border-amber-300/60 flex items-center gap-1">
-                      <Sparkles className="w-3 h-3 text-amber-500" /> 最新告知
+                    <p className="text-slate-500 text-xs font-black">第4回 開催記録</p>
+                    <span className="bg-slate-200 text-slate-700 text-[10px] font-black px-2 py-0.5 rounded-full">
+                      開催終了
                     </span>
                   </div>
 
@@ -731,12 +726,19 @@ export const InfoPage: React.FC = () => {
                         <span>第4回 AWABO 公式チラシ</span>
                       </p>
                       <p className="text-[11px] text-slate-500 leading-tight">
-                        2026年11月29日(日) 開催告知
+                        2026年11月29日(日) 開催終了・32名来場
                       </p>
                     </div>
 
                     {/* Direct Action Buttons */}
                     <div className="space-y-2 pt-1 w-full">
+                      <Link
+                        to="/history"
+                        className="w-full inline-flex items-center justify-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl transition shadow-sm"
+                      >
+                        <History className="w-3.5 h-3.5 shrink-0" />
+                        <span>第4回レポート・写真を見る</span>
+                      </Link>
                       <a
                         href={flyer4ImgSrc}
                         download="第4回AWABOチラシ.png"
@@ -837,7 +839,7 @@ export const InfoPage: React.FC = () => {
                       <span>途中参加・途中退出OK</span>
                     </p>
                     <p className="text-slate-600 text-xs leading-relaxed">
-                      開催時間中（13:00〜17:00）なら、ご都合のいい時間だけふらっと参加できます。
+                      開催時間中なら、ご都合のいい時間だけふらっと参加できます。
                     </p>
                   </div>
                 </div>

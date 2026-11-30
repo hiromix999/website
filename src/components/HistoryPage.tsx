@@ -56,10 +56,12 @@ interface PhotoItem {
 
 export const HistoryPage: React.FC<HistoryPageProps> = () => {
   const [selectedPhoto, setSelectedPhoto] = useState<PhotoItem | null>(null);
-  const [activeSession, setActiveSession] = useState<'event3' | 'event2' | 'event1'>('event3');
+  const [activeSession, setActiveSession] = useState<'event4' | 'event3' | 'event2' | 'event1'>('event4');
 
   useEffect(() => {
-    if (activeSession === 'event3') {
+    if (activeSession === 'event4') {
+      document.title = '開催履歴・第4回レポート | 阿波市ボードゲーム交流会「AWABO（あわボ！）」';
+    } else if (activeSession === 'event3') {
       document.title = '開催履歴・第3回レポート | 阿波市ボードゲーム交流会「AWABO（あわボ！）」';
     } else if (activeSession === 'event2') {
       document.title = '開催履歴・第2回レポート | 阿波市ボードゲーム交流会「AWABO（あわボ！）」';
@@ -84,12 +86,37 @@ export const HistoryPage: React.FC<HistoryPageProps> = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedPhoto]);
 
-  const scrollToReport = (session: 'event3' | 'event2' | 'event1') => {
+  const scrollToReport = (session: 'event4' | 'event3' | 'event2' | 'event1') => {
     setActiveSession(session);
     setTimeout(() => {
       document.getElementById('report-detail')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
   };
+
+  // 第4回のスナップ写真（全3枚：パクモグ、タイムボム、10日間ツアー）
+  const event4Photos: PhotoItem[] = [
+    {
+      src: '/images/event_archive/20261129_4/4590.jpg',
+      title: '🍽️ 食べる真似で当て合う「パクモグ」',
+      subtitle: '子どもたちのジェスチャーにほっこり☺️',
+      description: '食べる真似を見て何の料理か当て合うゲーム「パクモグ」。お寿司やラーメン、カレー、いちごなどを表現する子どもたちの可愛らしいジェスチャーに、テーブル中がほっこり笑顔に包まれました。',
+      badge: 'コミュニケーション'
+    },
+    {
+      src: '/images/event_archive/20261129_4/4595.jpg',
+      title: '💣 最後は8人で「タイムボム」',
+      subtitle: 'ボマー同士が疑い合って自滅して、大笑いでした💣',
+      description: 'この日のラストを飾ったのは8人での「タイムボム」！時空警察とボマーに分かれての心理戦の末、まさかのボマー同士が疑い合って自滅してしまい、会場中が大笑いとなりました。',
+      badge: '正体隠匿・大盛り上がり'
+    },
+    {
+      src: '/images/event_archive/20261129_4/4591.jpg',
+      title: '🗺️ ルートを繋ぐ「10日間ツアー（10 DAYS IN THE USA）」',
+      subtitle: '乗り物を乗り継いで10日間のアメリカ横断ルートを作ろう！',
+      description: 'アメリカの州カードと飛行機・車カードをうまく並べて10日間の旅のルートを完成させる人気ボードゲーム。マップを見ながらじっくり作戦を練る楽しい時間となりました。',
+      badge: 'ルート構築パズル'
+    }
+  ];
 
   // 第3回のスナップ写真（全5枚：会場風景、最新型アナログ集計システム、ナショナルエコノミー、ラミーキューブ、たんぐらむ）
   const event3Photos: PhotoItem[] = [
@@ -247,7 +274,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = () => {
           </p>
         </div>
         <span className="text-xs font-bold text-slate-700 bg-teal-50 border border-teal-200/80 px-2.5 py-1 rounded-lg w-fit">
-          累計参加者数：<strong className="text-[#0D9488] font-black">120名</strong>
+          累計参加者数：<strong className="text-[#0D9488] font-black">152名</strong>
         </span>
       </div>
 
@@ -263,10 +290,38 @@ export const HistoryPage: React.FC<HistoryPageProps> = () => {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
-            {/* 第3回 */}
+            {/* 第4回 */}
             <tr className="hover:bg-amber-50/40 transition">
               <td className="py-2.5 px-2 sm:px-3 text-center font-black whitespace-nowrap">
                 <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-black px-1.5 py-0.5 rounded-md inline-block">
+                  第4回
+                </span>
+              </td>
+              <td className="py-2.5 px-2 sm:px-3 whitespace-nowrap leading-tight">
+                <div className="font-bold text-slate-900 text-[11px] sm:text-xs">2026.11.29(日)</div>
+                <div className="text-[10px] sm:text-[11px] text-slate-500 font-normal mt-0.5">13:00〜17:00</div>
+              </td>
+              <td className="py-2.5 px-3 sm:px-4 leading-snug min-w-[185px] sm:min-w-[210px]">
+                <div className="font-bold text-slate-900 text-xs sm:text-sm">市場図書館</div>
+              </td>
+              <td className="py-2.5 px-1.5 sm:px-2.5 text-center whitespace-nowrap">
+                <span className="text-xs sm:text-sm font-black text-[#0D9488]">32名</span>
+              </td>
+              <td className="py-2.5 px-1.5 sm:px-2.5 text-center whitespace-nowrap">
+                <button
+                  onClick={() => scrollToReport('event4')}
+                  className="inline-flex items-center gap-0.5 bg-[#0D9488] hover:bg-teal-700 text-white font-extrabold text-[10px] sm:text-xs px-2 py-1 rounded-lg shadow-2xs transition cursor-pointer"
+                >
+                  <span>写真</span>
+                  <ArrowRight className="w-2.5 h-2.5" />
+                </button>
+              </td>
+            </tr>
+
+            {/* 第3回 */}
+            <tr className="hover:bg-teal-50/40 transition">
+              <td className="py-2.5 px-2 sm:px-3 text-center font-black whitespace-nowrap">
+                <span className="bg-teal-100 text-teal-900 border border-teal-300 text-[11px] font-black px-1.5 py-0.5 rounded-md inline-block">
                   第3回
                 </span>
               </td>
@@ -390,6 +445,259 @@ export const HistoryPage: React.FC<HistoryPageProps> = () => {
     </div>
   );
 
+  // 公式イベントチラシ・アーカイブセクション
+  const FlyerArchiveSection = () => (
+    <div className="pt-6 border-t border-slate-200/60">
+      <h3 className="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2 mb-4">
+        <Layers className="w-5 h-5 text-[#0D9488]" />
+        <span>公式イベントチラシ・アーカイブ</span>
+      </h3>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {/* 4th Flyer (Latest) */}
+        <div className="bg-gradient-to-br from-teal-50/80 to-amber-50/80 rounded-3xl p-5 border border-teal-200/80 flex flex-col items-center gap-4 shadow-xs">
+          <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
+            <a href={flyer4Photo} target="_blank" rel="noopener noreferrer" className="block">
+              <img
+                src={flyer4Photo}
+                alt="第4回AWABOチラシ"
+                className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
+              />
+            </a>
+          </div>
+
+          <div className="space-y-2 text-left w-full">
+            <span className="bg-[#0D9488] text-white text-[10px] font-black px-2.5 py-0.5 rounded-md">
+              第4回 開催
+            </span>
+            <h4 className="font-black text-slate-900 text-sm md:text-base">
+              第4回 開催告知チラシ
+            </h4>
+            <p className="text-slate-600 text-xs leading-relaxed">
+              2026年11月29日(日) 市場図書館開催の公式チラシです。
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              <a
+                href={flyer4Pdf}
+                download="第4回AWABOチラシ.pdf"
+                className="inline-flex items-center gap-1 bg-[#0D9488] hover:bg-[#0D9488]/90 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-sm"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>PDF保存</span>
+              </a>
+              <a
+                href={flyer4Photo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
+              >
+                <ExternalLink className="w-3 h-3 text-[#0D9488]" />
+                <span>別タブ</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Toshokan Festival Cooperation Flyer */}
+        <div className="bg-slate-50/90 rounded-3xl p-5 border border-slate-200/80 flex flex-col items-center gap-4 shadow-xs">
+          <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
+            <a href={flyerToshokanPhoto} target="_blank" rel="noopener noreferrer" className="block">
+              <img
+                src={flyerToshokanPhoto}
+                alt="2026年10月11日 としょかん祭 体験会チラシ"
+                className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
+              />
+            </a>
+          </div>
+
+          <div className="space-y-2 text-left w-full">
+            <span className="bg-slate-700 text-white text-[10px] font-black px-2.5 py-0.5 rounded-md">
+              イベント協力
+            </span>
+            <h4 className="font-black text-slate-900 text-sm md:text-base">
+              としょかん祭 体験会
+            </h4>
+            <p className="text-slate-600 text-xs leading-relaxed">
+              2026年10月11日(日) 農村環境改善センター開催のチラシです。
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              <a
+                href={flyerToshokanPhoto}
+                download="としょかん祭_ボードゲーム体験会.png"
+                className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-2xs"
+              >
+                <Download className="w-3.5 h-3.5 text-[#0D9488]" />
+                <span>画像保存</span>
+              </a>
+              <a
+                href={flyerToshokanPhoto}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
+              >
+                <ExternalLink className="w-3 h-3 text-slate-500" />
+                <span>別タブ</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* 3rd Flyer */}
+        <div className="bg-slate-50/80 rounded-3xl p-5 border border-slate-200/80 flex flex-col items-center gap-4 shadow-xs">
+          <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
+            <a href={flyer3Photo} target="_blank" rel="noopener noreferrer" className="block">
+              <img
+                src={flyer3Photo}
+                alt="第3回あわボ！チラシ"
+                className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.dataset.fallbackTried) {
+                    target.dataset.fallbackTried = 'true';
+                    target.src = '/images/flyer/flyer3.png';
+                  }
+                }}
+              />
+            </a>
+          </div>
+
+          <div className="space-y-2 text-left w-full">
+            <span className="bg-slate-200 text-slate-700 text-[10px] font-black px-2.5 py-0.5 rounded-md">
+              第3回 アーカイブ
+            </span>
+            <h4 className="font-black text-slate-900 text-sm md:text-base">
+              第3回 開催告知チラシ
+            </h4>
+            <p className="text-slate-600 text-xs leading-relaxed">
+              2026年10月4日(日) 土成図書館開催の公式チラシです。
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              <a
+                href={flyer3Pdf}
+                download="第3回あわボ！チラシ.pdf"
+                className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-2xs"
+              >
+                <Download className="w-3.5 h-3.5 text-[#0D9488]" />
+                <span>PDF保存</span>
+              </a>
+              <a
+                href={flyer3Photo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
+              >
+                <ExternalLink className="w-3 h-3 text-slate-500" />
+                <span>別タブ</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* 2nd Flyer */}
+        <div className="bg-slate-50/80 rounded-3xl p-5 border border-slate-200/80 flex flex-col items-center gap-4 shadow-xs">
+          <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
+            <a href={flyer2Photo} target="_blank" rel="noopener noreferrer" className="block">
+              <img
+                src={flyer2Photo}
+                alt="第2回あわボ！チラシ"
+                className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.dataset.fallbackTried) {
+                    target.dataset.fallbackTried = 'true';
+                    target.src = '/images/flyer/flyer2.png';
+                  }
+                }}
+              />
+            </a>
+          </div>
+
+          <div className="space-y-2 text-left w-full">
+            <span className="bg-slate-200 text-slate-700 text-[10px] font-black px-2.5 py-0.5 rounded-md">
+              第2回 アーカイブ
+            </span>
+            <h4 className="font-black text-slate-900 text-sm md:text-base">
+              第2回 開催告知チラシ
+            </h4>
+            <p className="text-slate-600 text-xs leading-relaxed">
+              2026年9月20日(日) 市場図書館開催のチラシです。
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              <a
+                href={flyer2Pdf}
+                download="第2回あわボ！チラシ.pdf"
+                className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-2xs"
+              >
+                <Download className="w-3.5 h-3.5 text-[#0D9488]" />
+                <span>PDF保存</span>
+              </a>
+              <a
+                href={flyer2Photo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
+              >
+                <ExternalLink className="w-3 h-3 text-slate-500" />
+                <span>別タブ</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* 1st Flyer */}
+        <div className="bg-slate-50/80 rounded-3xl p-5 border border-slate-200/80 flex flex-col items-center gap-4 shadow-xs">
+          <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
+            <a href={flyerPhoto} target="_blank" rel="noopener noreferrer" className="block">
+              <img
+                src={flyerPhoto}
+                alt="第1回あわボ！チラシ"
+                className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.dataset.fallbackTried) {
+                    target.dataset.fallbackTried = 'true';
+                    target.src = '/images/flyer/flyer1.png';
+                  }
+                }}
+              />
+            </a>
+          </div>
+
+          <div className="space-y-2 text-left w-full">
+            <span className="bg-slate-200 text-slate-700 text-[10px] font-black px-2.5 py-0.5 rounded-md">
+              第1回 アーカイブ
+            </span>
+            <h4 className="font-black text-slate-900 text-sm md:text-base">
+              第1回 開催告知チラシ
+            </h4>
+            <p className="text-slate-600 text-xs leading-relaxed">
+              2026年8月9日(日) 記念すべき第1回チラシです。
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              <a
+                href={flyerPhoto}
+                download="第1回あわボ！チラシ.png"
+                className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-2xs"
+              >
+                <Download className="w-3.5 h-3.5 text-[#0D9488]" />
+                <span>画像保存</span>
+              </a>
+              <a
+                href={flyerPhoto}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
+              >
+                <ExternalLink className="w-3 h-3 text-slate-500" />
+                <span>別タブ</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 15 }}
@@ -441,7 +749,13 @@ export const HistoryPage: React.FC<HistoryPageProps> = () => {
                     {selectedPhoto.badge}
                   </span>
                   <p className="text-xs font-bold text-slate-400">
-                    {activeSession === 'event3' ? '第3回あわボ！ 当日スナップ' : activeSession === 'event2' ? '第2回あわボ！ 当日スナップ' : '第1回あわボ！ 当日スナップ'}
+                    {activeSession === 'event4'
+                      ? '第4回あわボ！ 当日スナップ'
+                      : activeSession === 'event3'
+                        ? '第3回あわボ！ 当日スナップ'
+                        : activeSession === 'event2'
+                          ? '第2回あわボ！ 当日スナップ'
+                          : '第1回あわボ！ 当日スナップ'}
                   </p>
                 </div>
                 <h3 className="font-black text-slate-900 text-lg md:text-xl flex items-center gap-2">
@@ -476,6 +790,23 @@ export const HistoryPage: React.FC<HistoryPageProps> = () => {
       {/* Session Navigation Tabs */}
       <div id="report-detail" className="flex flex-wrap items-center justify-center gap-3 pt-2 scroll-mt-24">
         <button
+          onClick={() => setActiveSession('event4')}
+          className={`flex items-center gap-2 px-5 py-3 rounded-2xl font-black text-sm md:text-base transition-all duration-200 cursor-pointer shadow-sm ${
+            activeSession === 'event4'
+              ? 'bg-[#0D9488] text-white shadow-md shadow-teal-700/20 ring-2 ring-teal-500 ring-offset-2'
+              : 'bg-white text-slate-700 hover:bg-teal-50/60 border border-slate-200'
+          }`}
+        >
+          <Sparkles className={`w-4 h-4 ${activeSession === 'event4' ? 'text-amber-300' : 'text-amber-500'}`} />
+          <span>第4回レポート</span>
+          <span className={`text-[10px] px-2 py-0.5 rounded-full font-extrabold ${
+            activeSession === 'event4' ? 'bg-amber-400 text-slate-900' : 'bg-amber-100 text-amber-800'
+          }`}>
+            NEW 32名来場
+          </span>
+        </button>
+
+        <button
           onClick={() => setActiveSession('event3')}
           className={`flex items-center gap-2 px-5 py-3 rounded-2xl font-black text-sm md:text-base transition-all duration-200 cursor-pointer shadow-sm ${
             activeSession === 'event3'
@@ -483,12 +814,12 @@ export const HistoryPage: React.FC<HistoryPageProps> = () => {
               : 'bg-white text-slate-700 hover:bg-teal-50/60 border border-slate-200'
           }`}
         >
-          <Sparkles className={`w-4 h-4 ${activeSession === 'event3' ? 'text-amber-300' : 'text-amber-500'}`} />
+          <Calendar className="w-4 h-4" />
           <span>第3回レポート</span>
           <span className={`text-[10px] px-2 py-0.5 rounded-full font-extrabold ${
-            activeSession === 'event3' ? 'bg-amber-400 text-slate-900' : 'bg-amber-100 text-amber-800'
+            activeSession === 'event3' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
           }`}>
-            NEW 34名来場
+            34名来場
           </span>
         </button>
 
@@ -526,6 +857,257 @@ export const HistoryPage: React.FC<HistoryPageProps> = () => {
           </span>
         </button>
       </div>
+
+      {/* ARTICLE: 第4回レポート */}
+      {activeSession === 'event4' && (
+        <article className="glass-panel rounded-3.5xl p-6 md:p-10 space-y-10 shadow-xl border-white/80 relative overflow-hidden bg-white/90">
+          {/* Article Meta Header */}
+          <header className="space-y-4 pb-6 border-b border-slate-200/80">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-1.5 bg-slate-900 text-amber-400 text-xs font-black px-3.5 py-1 rounded-full shadow-sm">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                <span>開催終了 公式レポート</span>
+              </div>
+              <div className="flex items-center gap-2 text-xs font-extrabold text-slate-500">
+                <Calendar className="w-4 h-4 text-[#0D9488]" />
+                <span>2026年11月29日(日) 13:00〜17:00 開催</span>
+              </div>
+            </div>
+
+            <h2 className="text-2.5xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight">
+              【第4回開催レポート】年内最後の開催も大笑い！32名の皆様と楽しんだ笑顔あふれる交流会
+            </h2>
+            <p className="text-slate-600 text-sm md:text-base font-medium leading-relaxed bg-teal-50/60 border-l-4 border-[#0D9488] p-4 rounded-r-2xl">
+              2026年11月29日(日)、阿波市立市場図書館にて「第4回 AWABO（あわボ！）」を開催し、無事に終了いたしました！来てくれたのは32人。本当にありがとうございました😊 年内最後となる今回も、小さなお子さんから大人まで、たくさんの笑顔と笑い声に包まれた温かい時間となりました。
+            </p>
+          </header>
+
+          {/* Quick Key Stats Box */}
+          <section className="bg-gradient-to-br from-amber-500/10 via-orange-500/10 to-teal-500/10 border-2 border-amber-300/70 rounded-3xl p-5 md:p-6 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+            <div className="flex items-center gap-4 bg-white/70 backdrop-blur-sm p-4 rounded-2xl border border-amber-200/80 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 shadow-md">
+                <Users className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-[11px] font-black text-amber-900 uppercase tracking-wider">ご来場者数</p>
+                <div className="flex items-baseline gap-2">
+                  <p className="text-2xl md:text-3xl font-black text-[#0D9488]">
+                    32名
+                  </p>
+                  <span className="text-[11px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">
+                    年内ラスト！
+                  </span>
+                </div>
+                <p className="text-[11px] font-bold text-slate-500 mt-0.5">たくさんのご来場ありがとうございました</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4 bg-white/70 backdrop-blur-sm p-4 rounded-2xl border border-amber-200/80 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-teal-500 text-white flex items-center justify-center shrink-0 shadow-md">
+                <MapPin className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-[11px] font-black text-amber-900 uppercase tracking-wider">開催場所</p>
+                <p className="text-lg md:text-xl font-black text-slate-900">
+                  阿波市立市場図書館
+                </p>
+                <p className="text-[11px] font-bold text-slate-500 mt-0.5">徳島県阿波市市場町</p>
+              </div>
+            </div>
+          </section>
+
+          {/* Section: Event Game Highlights */}
+          <section className="space-y-5">
+            <h3 className="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2 border-b-2 border-teal-500/30 pb-2">
+              <Smile className="w-5 h-5 text-[#0D9488]" />
+              <span>当日のゲームハイライト</span>
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-rose-50/70 border border-rose-200/80 rounded-2.5xl p-5 space-y-2 shadow-2xs">
+                <span className="inline-block bg-rose-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                  💣 タイムボム
+                </span>
+                <h4 className="font-black text-slate-900 text-base">
+                  最後は8人で大笑い！
+                </h4>
+                <p className="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                  最後は8人でタイムボムをプレイ！正体を隠しながらの駆け引きの中、ボマー同士が疑い合って自滅してしまう展開になり、会場中が大笑いでした💣
+                </p>
+              </div>
+
+              <div className="bg-amber-50/70 border border-amber-200/80 rounded-2.5xl p-5 space-y-2 shadow-2xs">
+                <span className="inline-block bg-amber-500 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                  🐉 タイガー＆ドラゴン
+                </span>
+                <h4 className="font-black text-slate-900 text-base">
+                  「もう1回！」の声とチーム戦も！
+                </h4>
+                <p className="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                  タイガー＆ドラゴンでは遊んだ方から「もう1回！」の声も聞けて、なんとチーム戦までできてとっても嬉しかったです！
+                </p>
+              </div>
+
+              <div className="bg-teal-50/70 border border-teal-200/80 rounded-2.5xl p-5 space-y-2 shadow-2xs">
+                <span className="inline-block bg-[#0D9488] text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                  🍽️ パクモグ
+                </span>
+                <h4 className="font-black text-slate-900 text-base">
+                  食べる真似にほっこり☺️
+                </h4>
+                <p className="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                  パクモグは、食べる真似を見て何の料理か当て合うゲーム。子どもたちの可愛らしいジェスチャーにみんな思わずほっこりしました☺️
+                </p>
+              </div>
+
+              <div className="bg-orange-50/70 border border-orange-200/80 rounded-2.5xl p-5 space-y-2 shadow-2xs">
+                <span className="inline-block bg-orange-500 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                  🍳 レシピ
+                </span>
+                <h4 className="font-black text-slate-900 text-base">
+                  料理完成に大喜び！
+                </h4>
+                <p className="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                  レシピは小さいお子さんも夢中になってプレイ！カードを集めてお目当ての料理が完成すると、とっても嬉しそうな笑顔が見られました🍳
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Overview Card with Flyer */}
+          <section className="space-y-6">
+            <div className="bg-slate-50/80 rounded-3xl p-6 md:p-8 border border-slate-200/80 space-y-4">
+              <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
+                <div className="w-28 sm:w-36 shrink-0 rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-white">
+                  <a href={flyer4Photo} target="_blank" rel="noopener noreferrer" className="block">
+                    <img
+                      src={flyer4Photo}
+                      alt="第4回AWABOチラシ"
+                      className="w-full h-auto object-cover hover:scale-105 transition duration-300"
+                    />
+                  </a>
+                </div>
+                <div className="space-y-3 text-left">
+                  <span className="bg-[#0D9488] text-white text-[11px] font-black px-3 py-1 rounded-full">
+                    第4回 開催概要
+                  </span>
+                  <h4 className="font-black text-slate-900 text-lg md:text-xl">
+                    年内最後の市場図書館開催・32名が参加
+                  </h4>
+                  <p className="text-xs md:text-sm text-slate-600 leading-relaxed">
+                    阿波市立市場図書館での年内最後の開催となった第4回は、32名の皆様にお越しいただきました。お子様も夢中になった「レシピ」「パクモグ」から、「タイガー＆ドラゴン」「10日間ツアー」、そして8人での「タイムボム」まで、世代を超えてたくさんの笑い声が生まれました。
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <a
+                      href={flyer4Pdf}
+                      download="第4回AWABOチラシ.pdf"
+                      className="inline-flex items-center gap-1.5 bg-[#0D9488] hover:bg-[#0D9488]/90 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl transition shadow-sm"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>チラシPDF保存</span>
+                    </a>
+                    <a
+                      href={flyer4Photo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-3.5 py-2 rounded-xl transition shadow-2xs"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5 text-[#0D9488]" />
+                      <span>チラシ拡大表示</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Photo Gallery Grid Article Highlight */}
+            <section className="space-y-6 pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <h3 className="text-xl md:text-2xl font-black text-slate-900 flex items-center gap-2">
+                  <Camera className="w-6 h-6 text-[#0D9488]" />
+                  <span>当日のスナップ＆フォトギャラリー（全3枚）</span>
+                </h3>
+                <span className="text-xs text-slate-400 font-bold flex items-center gap-1">
+                  <ZoomIn className="w-3.5 h-3.5 text-[#0D9488]" />
+                  <span>タップで高画質拡大</span>
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {event4Photos.map((photo, index) => (
+                  <div
+                    key={index}
+                    onClick={() => setSelectedPhoto(photo)}
+                    className={`group relative bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-md hover:shadow-xl transition duration-300 cursor-pointer flex flex-col ${
+                      index === 0 ? 'md:col-span-2 border-teal-200/80 bg-gradient-to-b from-white to-teal-50/20' : ''
+                    }`}
+                  >
+                    <div className={`w-full overflow-hidden bg-slate-100 relative ${index === 0 ? 'aspect-[16/9] md:aspect-[21/10]' : 'aspect-[16/10]'}`}>
+                      <img
+                        src={photo.src}
+                        alt={photo.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                      />
+                      <div className="absolute top-3 left-3">
+                        <span className={`backdrop-blur-md text-[10px] font-black px-3 py-1 rounded-full shadow-md ${
+                          index === 0 
+                            ? 'bg-[#0D9488] text-white' 
+                            : 'bg-slate-900/80 text-amber-300'
+                        }`}>
+                          {photo.badge}
+                        </span>
+                      </div>
+                      <div className="absolute inset-0 bg-slate-950/30 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+                        <span className="bg-white/95 text-slate-900 text-xs font-extrabold px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5">
+                          <Camera className="w-4 h-4 text-[#0D9488]" />
+                          <span>高画質で見る</span>
+                        </span>
+                      </div>
+                    </div>
+                    <div className="p-5 md:p-6 space-y-2 flex-1 flex flex-col justify-between text-left">
+                      <div>
+                        <h4 className="font-black text-slate-900 text-base md:text-lg lg:text-xl leading-snug group-hover:text-[#0D9488] transition">
+                          {photo.title}
+                        </h4>
+                        <p className="text-xs font-bold text-amber-600 mt-0.5">
+                          {photo.subtitle}
+                        </p>
+                      </div>
+                      <p className="text-xs md:text-sm text-slate-600 leading-relaxed pt-1">
+                        {photo.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Organizer Note */}
+            <div className="space-y-3 bg-slate-900 text-white p-6 md:p-8 rounded-3xl relative overflow-hidden shadow-lg">
+              <div className="absolute top-0 right-0 w-48 h-48 bg-teal-500/10 rounded-full blur-2xl pointer-events-none"></div>
+              <div className="flex items-center gap-2 text-amber-400 text-xs font-black">
+                <Heart className="w-4 h-4 fill-amber-400" />
+                <span>主催者からのメッセージ</span>
+              </div>
+              <h4 className="text-lg md:text-xl font-black text-white">
+                32名もの皆様ありがとうございました！次は1月に、また一緒に笑いましょう！
+              </h4>
+              <p className="text-slate-300 text-xs md:text-sm leading-relaxed">
+                第4回AWABOも無事に終えることができました。お越しいただいた32名の皆様、本当にありがとうございました😊
+                <br className="hidden sm:block" />
+                AWABOは12月はお休みとなり、年内の開催は今回が最後となります。次は年明け1月に開催予定です。また皆様と一緒に笑える日を楽しみにしています！
+              </p>
+            </div>
+          </section>
+
+          {/* Flyer Archive Section */}
+          <section className="space-y-6 pt-6 border-t border-slate-200/80">
+            <PastEventsTable />
+            <FlyerArchiveSection />
+          </section>
+
+        </article>
+      )}
 
       {/* ARTICLE: 第3回レポート */}
       {activeSession === 'event3' && (
@@ -729,214 +1311,8 @@ export const HistoryPage: React.FC<HistoryPageProps> = () => {
 
           {/* Flyer Archive Section */}
           <section className="space-y-6 pt-6 border-t border-slate-200/80">
-            {/* 過去の開催履歴一覧 */}
             <PastEventsTable />
-
-            <div className="pt-6 border-t border-slate-200/60">
-              <h3 className="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2 mb-4">
-                <Layers className="w-5 h-5 text-[#0D9488]" />
-                <span>公式イベントチラシ・アーカイブ</span>
-              </h3>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {/* Toshokan Festival Cooperation Flyer */}
-              <div className="bg-slate-50/90 rounded-3xl p-5 border border-slate-200/80 flex flex-col items-center gap-4 shadow-xs">
-                <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
-                  <a href={flyerToshokanPhoto} target="_blank" rel="noopener noreferrer" className="block">
-                    <img
-                      src={flyerToshokanPhoto}
-                      alt="2026年10月11日 としょかん祭 体験会チラシ"
-                      className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
-                    />
-                  </a>
-                </div>
-
-                <div className="space-y-2 text-left w-full">
-                  <span className="bg-slate-700 text-white text-[10px] font-black px-2.5 py-0.5 rounded-md">
-                    イベント協力
-                  </span>
-                  <h4 className="font-black text-slate-900 text-sm md:text-base">
-                    としょかん祭 体験会
-                  </h4>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    2026年10月11日(日) 農村環境改善センター開催のチラシです。
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <a
-                      href={flyerToshokanPhoto}
-                      download="としょかん祭_ボードゲーム体験会.png"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[#0D9488]" />
-                      <span>画像保存</span>
-                    </a>
-                    <a
-                      href={flyerToshokanPhoto}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <ExternalLink className="w-3 h-3 text-slate-500" />
-                      <span>別タブ</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 3rd Flyer */}
-              <div className="bg-gradient-to-br from-teal-50/80 to-amber-50/80 rounded-3xl p-5 border border-teal-200/80 flex flex-col items-center gap-4 shadow-xs">
-                <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
-                  <a href={flyer3Photo} target="_blank" rel="noopener noreferrer" className="block">
-                    <img
-                      src={flyer3Photo}
-                      alt="第3回あわボ！チラシ"
-                      className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (!target.dataset.fallbackTried) {
-                          target.dataset.fallbackTried = 'true';
-                          target.src = '/images/flyer/flyer3.png';
-                        }
-                      }}
-                    />
-                  </a>
-                </div>
-
-                <div className="space-y-2 text-left w-full">
-                  <span className="bg-[#0D9488] text-white text-[10px] font-black px-2.5 py-0.5 rounded-md">
-                    第3回 開催
-                  </span>
-                  <h4 className="font-black text-slate-900 text-sm md:text-base">
-                    第3回 開催告知チラシ
-                  </h4>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    2026年10月4日(日) 土成図書館開催の公式チラシです。
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <a
-                      href={flyer3Pdf}
-                      download="第3回あわボ！チラシ.pdf"
-                      className="inline-flex items-center gap-1 bg-[#0D9488] hover:bg-[#0D9488]/90 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-sm"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>PDF保存</span>
-                    </a>
-                    <a
-                      href={flyer3Photo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <ExternalLink className="w-3 h-3 text-[#0D9488]" />
-                      <span>別タブ</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 2nd Flyer */}
-              <div className="bg-slate-50/80 rounded-3xl p-5 border border-slate-200/80 flex flex-col items-center gap-4 shadow-xs">
-                <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
-                  <a href={flyer2Photo} target="_blank" rel="noopener noreferrer" className="block">
-                    <img
-                      src={flyer2Photo}
-                      alt="第2回あわボ！チラシ"
-                      className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (!target.dataset.fallbackTried) {
-                          target.dataset.fallbackTried = 'true';
-                          target.src = '/images/flyer/flyer2.png';
-                        }
-                      }}
-                    />
-                  </a>
-                </div>
-
-                <div className="space-y-2 text-left w-full">
-                  <span className="bg-slate-200 text-slate-700 text-[10px] font-black px-2.5 py-0.5 rounded-md">
-                    第2回 アーカイブ
-                  </span>
-                  <h4 className="font-black text-slate-900 text-sm md:text-base">
-                    第2回 開催告知チラシ
-                  </h4>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    2026年9月20日(日) 市場図書館開催のチラシです。
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <a
-                      href={flyer2Pdf}
-                      download="第2回あわボ！チラシ.pdf"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[#0D9488]" />
-                      <span>PDF保存</span>
-                    </a>
-                    <a
-                      href={flyer2Photo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <ExternalLink className="w-3 h-3 text-slate-500" />
-                      <span>別タブ</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 1st Flyer */}
-              <div className="bg-slate-50/80 rounded-3xl p-5 border border-slate-200/80 flex flex-col items-center gap-4 shadow-xs">
-                <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
-                  <a href={flyerPhoto} target="_blank" rel="noopener noreferrer" className="block">
-                    <img
-                      src={flyerPhoto}
-                      alt="第1回あわボ！チラシ"
-                      className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (!target.dataset.fallbackTried) {
-                          target.dataset.fallbackTried = 'true';
-                          target.src = '/images/flyer/flyer1.png';
-                        }
-                      }}
-                    />
-                  </a>
-                </div>
-
-                <div className="space-y-2 text-left w-full">
-                  <span className="bg-slate-200 text-slate-700 text-[10px] font-black px-2.5 py-0.5 rounded-md">
-                    第1回 アーカイブ
-                  </span>
-                  <h4 className="font-black text-slate-900 text-sm md:text-base">
-                    第1回 開催告知チラシ
-                  </h4>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    2026年8月9日(日) 記念すべき第1回チラシです。
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <a
-                      href={flyerPhoto}
-                      download="第1回あわボ！チラシ.png"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[#0D9488]" />
-                      <span>画像保存</span>
-                    </a>
-                    <a
-                      href={flyerPhoto}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <ExternalLink className="w-3 h-3 text-slate-500" />
-                      <span>別タブ</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            </div>
+            <FlyerArchiveSection />
           </section>
 
         </article>
@@ -1161,214 +1537,8 @@ export const HistoryPage: React.FC<HistoryPageProps> = () => {
 
           {/* Flyer Archive Section */}
           <section className="space-y-6 pt-6 border-t border-slate-200/80">
-            {/* 過去の開催履歴一覧 */}
             <PastEventsTable />
-
-            <div className="pt-6 border-t border-slate-200/60">
-              <h3 className="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2 mb-4">
-                <Layers className="w-5 h-5 text-[#0D9488]" />
-                <span>公式イベントチラシ・アーカイブ</span>
-              </h3>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {/* Toshokan Festival Cooperation Flyer */}
-              <div className="bg-slate-50/90 rounded-3xl p-5 border border-slate-200/80 flex flex-col items-center gap-4 shadow-xs">
-                <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
-                  <a href={flyerToshokanPhoto} target="_blank" rel="noopener noreferrer" className="block">
-                    <img
-                      src={flyerToshokanPhoto}
-                      alt="2026年10月11日 としょかん祭 体験会チラシ"
-                      className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
-                    />
-                  </a>
-                </div>
-
-                <div className="space-y-2 text-left w-full">
-                  <span className="bg-slate-700 text-white text-[10px] font-black px-2.5 py-0.5 rounded-md">
-                    イベント協力
-                  </span>
-                  <h4 className="font-black text-slate-900 text-sm md:text-base">
-                    としょかん祭 体験会
-                  </h4>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    2026年10月11日(日) 農村環境改善センター開催のチラシです。
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <a
-                      href={flyerToshokanPhoto}
-                      download="としょかん祭_ボードゲーム体験会.png"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[#0D9488]" />
-                      <span>画像保存</span>
-                    </a>
-                    <a
-                      href={flyerToshokanPhoto}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <ExternalLink className="w-3 h-3 text-slate-500" />
-                      <span>別タブ</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 3rd Flyer (Next / Latest) */}
-              <div className="bg-gradient-to-br from-teal-50/80 to-amber-50/80 rounded-3xl p-5 border border-teal-200/80 flex flex-col items-center gap-4 shadow-xs">
-                <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
-                  <a href={flyer3Photo} target="_blank" rel="noopener noreferrer" className="block">
-                    <img
-                      src={flyer3Photo}
-                      alt="第3回あわボ！チラシ"
-                      className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (!target.dataset.fallbackTried) {
-                          target.dataset.fallbackTried = 'true';
-                          target.src = '/images/flyer/flyer3.png';
-                        }
-                      }}
-                    />
-                  </a>
-                </div>
-
-                <div className="space-y-2 text-left w-full">
-                  <span className="bg-[#0D9488] text-white text-[10px] font-black px-2.5 py-0.5 rounded-md">
-                    第3回 アーカイブ
-                  </span>
-                  <h4 className="font-black text-slate-900 text-sm md:text-base">
-                    第3回 開催告知チラシ
-                  </h4>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    2026年10月4日(日) 土成図書館開催の公式チラシです。
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <a
-                      href={flyer3Pdf}
-                      download="第3回あわボ！チラシ.pdf"
-                      className="inline-flex items-center gap-1 bg-[#0D9488] hover:bg-[#0D9488]/90 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-sm"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>PDF保存</span>
-                    </a>
-                    <a
-                      href={flyer3Photo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <ExternalLink className="w-3 h-3 text-[#0D9488]" />
-                      <span>別タブ</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 2nd Flyer (This Event) */}
-              <div className="bg-teal-50/90 rounded-3xl p-5 border-2 border-teal-300/80 flex flex-col items-center gap-4 shadow-sm">
-                <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
-                  <a href={flyer2Photo} target="_blank" rel="noopener noreferrer" className="block">
-                    <img
-                      src={flyer2Photo}
-                      alt="第2回あわボ！チラシ"
-                      className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (!target.dataset.fallbackTried) {
-                          target.dataset.fallbackTried = 'true';
-                          target.src = '/images/flyer/flyer2.png';
-                        }
-                      }}
-                    />
-                  </a>
-                </div>
-
-                <div className="space-y-2 text-left w-full">
-                  <span className="bg-amber-500 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-md">
-                    第2回 今回のチラシ
-                  </span>
-                  <h4 className="font-black text-slate-900 text-sm md:text-base">
-                    第2回 開催告知チラシ
-                  </h4>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    2026年9月20日(日) 市場図書館開催の公式チラシです。
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <a
-                      href={flyer2Pdf}
-                      download="第2回あわボ！チラシ.pdf"
-                      className="inline-flex items-center gap-1 bg-[#0D9488] hover:bg-[#0D9488]/90 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-sm"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>PDF保存</span>
-                    </a>
-                    <a
-                      href={flyer2Photo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <ExternalLink className="w-3 h-3 text-[#0D9488]" />
-                      <span>別タブ</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 1st Flyer (Archive) */}
-              <div className="bg-slate-50/90 rounded-3xl p-5 border border-slate-200/80 flex flex-col items-center gap-4 shadow-xs">
-                <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
-                  <a href={flyerPhoto} target="_blank" rel="noopener noreferrer" className="block">
-                    <img
-                      src={flyerPhoto}
-                      alt="第1回あわボ！チラシ"
-                      className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (!target.dataset.fallbackTried) {
-                          target.dataset.fallbackTried = 'true';
-                          target.src = '/images/flyer/flyer1.png';
-                        }
-                      }}
-                    />
-                  </a>
-                </div>
-
-                <div className="space-y-2 text-left w-full">
-                  <span className="bg-slate-200 text-slate-700 text-[10px] font-black px-2.5 py-0.5 rounded-md">
-                    第1回 アーカイブ
-                  </span>
-                  <h4 className="font-black text-slate-900 text-sm md:text-base">
-                    第1回 開催告知チラシ
-                  </h4>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    2026年8月9日(日) 記念すべき第1回チラシです。
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <a
-                      href={flyerPhoto}
-                      download="第1回あわボ！チラシ.png"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[#0D9488]" />
-                      <span>画像保存</span>
-                    </a>
-                    <a
-                      href={flyerPhoto}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <ExternalLink className="w-3 h-3 text-slate-500" />
-                      <span>別タブ</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            </div>
+            <FlyerArchiveSection />
           </section>
 
         </article>
@@ -1562,214 +1732,8 @@ export const HistoryPage: React.FC<HistoryPageProps> = () => {
 
           {/* Flyer Archive Section */}
           <section className="space-y-6 pt-6 border-t border-slate-200/80">
-            {/* 過去の開催履歴一覧 */}
             <PastEventsTable />
-
-            <div className="pt-6 border-t border-slate-200/60">
-              <h3 className="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2 mb-4">
-                <Layers className="w-5 h-5 text-[#0D9488]" />
-                <span>公式イベントチラシ・アーカイブ</span>
-              </h3>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {/* Toshokan Festival Cooperation Flyer */}
-              <div className="bg-slate-50/90 rounded-3xl p-5 border border-slate-200/80 flex flex-col items-center gap-4 shadow-xs">
-                <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
-                  <a href={flyerToshokanPhoto} target="_blank" rel="noopener noreferrer" className="block">
-                    <img
-                      src={flyerToshokanPhoto}
-                      alt="2026年10月11日 としょかん祭 体験会チラシ"
-                      className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
-                    />
-                  </a>
-                </div>
-
-                <div className="space-y-2 text-left w-full">
-                  <span className="bg-slate-700 text-white text-[10px] font-black px-2.5 py-0.5 rounded-md">
-                    イベント協力
-                  </span>
-                  <h4 className="font-black text-slate-900 text-sm md:text-base">
-                    としょかん祭 体験会
-                  </h4>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    2026年10月11日(日) 農村環境改善センター開催のチラシです。
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <a
-                      href={flyerToshokanPhoto}
-                      download="としょかん祭_ボードゲーム体験会.png"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[#0D9488]" />
-                      <span>画像保存</span>
-                    </a>
-                    <a
-                      href={flyerToshokanPhoto}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <ExternalLink className="w-3 h-3 text-slate-500" />
-                      <span>別タブ</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 3rd Flyer (Latest) */}
-              <div className="bg-gradient-to-br from-teal-50/80 to-amber-50/80 rounded-3xl p-5 border border-teal-200/80 flex flex-col items-center gap-4 shadow-xs">
-                <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
-                  <a href={flyer3Photo} target="_blank" rel="noopener noreferrer" className="block">
-                    <img
-                      src={flyer3Photo}
-                      alt="第3回あわボ！チラシ"
-                      className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (!target.dataset.fallbackTried) {
-                          target.dataset.fallbackTried = 'true';
-                          target.src = '/images/flyer/flyer3.png';
-                        }
-                      }}
-                    />
-                  </a>
-                </div>
-
-                <div className="space-y-2 text-left w-full">
-                  <span className="bg-teal-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-md">
-                    第3回 最新チラシ
-                  </span>
-                  <h4 className="font-black text-slate-900 text-sm md:text-base">
-                    第3回 開催告知チラシ
-                  </h4>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    2026年10月4日(日) 土成図書館開催の公式チラシです。
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <a
-                      href={flyer3Pdf}
-                      download="第3回あわボ！チラシ.pdf"
-                      className="inline-flex items-center gap-1 bg-[#0D9488] hover:bg-[#0D9488]/90 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-sm"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>PDF保存</span>
-                    </a>
-                    <a
-                      href={flyer3Photo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <ExternalLink className="w-3 h-3 text-[#0D9488]" />
-                      <span>別タブ</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 2nd Flyer (Archive) */}
-              <div className="bg-slate-50/90 rounded-3xl p-5 border border-slate-200/80 flex flex-col items-center gap-4 shadow-xs">
-                <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
-                  <a href={flyer2Photo} target="_blank" rel="noopener noreferrer" className="block">
-                    <img
-                      src={flyer2Photo}
-                      alt="第2回あわボ！チラシ"
-                      className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (!target.dataset.fallbackTried) {
-                          target.dataset.fallbackTried = 'true';
-                          target.src = '/images/flyer/flyer2.png';
-                        }
-                      }}
-                    />
-                  </a>
-                </div>
-
-                <div className="space-y-2 text-left w-full">
-                  <span className="bg-slate-200 text-slate-700 text-[10px] font-black px-2.5 py-0.5 rounded-md">
-                    第2回 アーカイブ
-                  </span>
-                  <h4 className="font-black text-slate-900 text-sm md:text-base">
-                    第2回 開催告知チラシ
-                  </h4>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    2026年9月20日(日) 市場図書館開催の公式チラシです。
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <a
-                      href={flyer2Pdf}
-                      download="第2回あわボ！チラシ.pdf"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>PDF保存</span>
-                    </a>
-                    <a
-                      href={flyer2Photo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <ExternalLink className="w-3 h-3 text-[#0D9488]" />
-                      <span>別タブ</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* 1st Flyer (Archive) */}
-              <div className="bg-slate-50/90 rounded-3xl p-5 border border-slate-200/80 flex flex-col items-center gap-4 shadow-xs">
-                <div className="w-full max-w-[160px] rounded-2xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
-                  <a href={flyerPhoto} target="_blank" rel="noopener noreferrer" className="block">
-                    <img
-                      src={flyerPhoto}
-                      alt="第1回あわボ！チラシ"
-                      className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (!target.dataset.fallbackTried) {
-                          target.dataset.fallbackTried = 'true';
-                          target.src = '/images/flyer/flyer1.png';
-                        }
-                      }}
-                    />
-                  </a>
-                </div>
-
-                <div className="space-y-2 text-left w-full">
-                  <span className="bg-slate-200 text-slate-700 text-[10px] font-black px-2.5 py-0.5 rounded-md">
-                    第1回 アーカイブ
-                  </span>
-                  <h4 className="font-black text-slate-900 text-sm md:text-base">
-                    第1回 開催告知チラシ
-                  </h4>
-                  <p className="text-slate-600 text-xs leading-relaxed">
-                    2026年8月9日(日) 記念すべき第1回チラシです。
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    <a
-                      href={flyerPhoto}
-                      download="第1回あわボ！チラシ.png"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[#0D9488]" />
-                      <span>画像保存</span>
-                    </a>
-                    <a
-                      href={flyerPhoto}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
-                    >
-                      <ExternalLink className="w-3 h-3 text-slate-500" />
-                      <span>別タブ</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            </div>
+            <FlyerArchiveSection />
           </section>
 
         </article>
@@ -1777,80 +1741,43 @@ export const HistoryPage: React.FC<HistoryPageProps> = () => {
 
       {/* Next Event Prompt */}
       <div className="space-y-6 no-print pt-4 max-w-2xl mx-auto">
-        {/* 第4回 Event Announcement Card */}
+        {/* Next Event Announcement Card (January) */}
         <div className="bg-gradient-to-br from-amber-500/15 via-teal-500/10 to-orange-500/15 rounded-3xl p-6 md:p-8 border-2 border-amber-300 shadow-md text-left space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="bg-amber-500 text-slate-950 text-xs font-black px-3.5 py-1 rounded-full shadow-xs">
-              🎲 次回開催決定！
+              📅 次回開催のお知らせ
             </span>
-            <span className="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md">
-              参加費無料・手ぶらOK
+            <span className="text-xs font-bold text-teal-800 bg-teal-100 px-2.5 py-0.5 rounded-md">
+              12月はお休み・次は1月予定
             </span>
           </div>
 
           <div>
             <h4 className="text-xl md:text-2xl font-black text-slate-900 leading-snug">
-              AWABO第4回交流会 開催決定！
+              年内の開催は終了しました！次は1月にまた一緒に笑いましょう！
             </h4>
             <p className="text-xs md:text-sm text-slate-700 font-medium leading-relaxed mt-2">
-              初心者の方からボードゲーム好きの方まで、どなたでも気軽に楽しめる交流会です。スタッフや参加者の皆で分かりやすくルールを説明しながら遊びます✨ 途中参加・途中退出もOKですので、お気軽にお立ち寄りください！
+              第4回AWABOをもって年内の交流会は終了いたしました（12月はお休みです）。次回は年明け1月に開催予定です！日程や会場が決まり次第、公式サイトの配信登録や公式Instagramでお知らせいたしますので、ぜひチェックしてお待ちください✨
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-5 bg-white/80 p-4 rounded-2xl border border-amber-200/80 shadow-inner">
-            <div className="w-28 sm:w-32 shrink-0 rounded-xl overflow-hidden border border-slate-200 shadow-md group relative bg-white">
-              <a href={flyer4Photo} target="_blank" rel="noopener noreferrer" className="block">
-                <img
-                  src={flyer4Photo}
-                  alt="第4回AWABOチラシ"
-                  className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
-                />
-              </a>
-            </div>
-            <div className="space-y-2 text-left w-full text-xs md:text-sm">
+          <div className="bg-white/80 p-4 rounded-2xl border border-amber-200/80 shadow-inner flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-1 text-xs md:text-sm">
               <div className="flex items-center gap-2 text-slate-800 font-extrabold">
-                <Calendar className="w-4 h-4 text-rose-500 shrink-0" />
-                <span>2026年 11月29日(日)</span>
+                <Calendar className="w-4 h-4 text-[#0D9488] shrink-0" />
+                <span>次回：2027年1月 開催予定</span>
               </div>
-              <div className="flex items-center gap-2 text-slate-800 font-extrabold">
-                <Clock className="w-4 h-4 text-teal-600 shrink-0" />
-                <span>13:00 〜 17:00</span>
-              </div>
-              <div className="flex items-start gap-2 text-slate-800 font-extrabold">
-                <MapPin className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                <div>
-                  <p>阿波市立市場図書館</p>
-                  <p className="text-[11px] text-slate-500 font-normal">徳島県阿波市市場町市場字上野段212-2</p>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2 pt-1">
-                <a
-                  href={flyer4Photo}
-                  download="第4回AWABOチラシ.png"
-                  className="inline-flex items-center gap-1 bg-[#0D9488] hover:bg-[#0D9488]/90 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-sm"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>チラシ画像保存</span>
-                </a>
-                <a
-                  href={flyer4Pdf}
-                  download="第4回AWABOチラシ.pdf"
-                  className="inline-flex items-center gap-1 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs px-3 py-1.5 rounded-xl transition shadow-sm"
-                >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>PDF保存</span>
-                </a>
-                <a
-                  href={flyer4Photo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 bg-white border border-slate-300 hover:border-slate-400 text-slate-800 font-extrabold text-xs px-2.5 py-1.5 rounded-xl transition shadow-2xs"
-                >
-                  <ExternalLink className="w-3 h-3 text-[#0D9488]" />
-                  <span>拡大</span>
-                </a>
-              </div>
+              <p className="text-[11px] text-slate-500 font-medium pl-6">
+                ※ 12月はお休みとなります。開催決定時に配信登録へお知らせいたします。
+              </p>
             </div>
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 bg-[#0D9488] hover:bg-teal-700 text-white font-extrabold text-xs px-4 py-2 rounded-xl transition shadow-sm shrink-0"
+            >
+              <span>トップページ・配信登録へ</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
           <div className="pt-2 border-t border-amber-200/60 flex flex-col sm:flex-row items-center justify-between gap-3">
