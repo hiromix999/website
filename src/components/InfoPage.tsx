@@ -27,17 +27,19 @@ import {
   Users,
   BookOpen,
   Heart,
-  History
+  Dices
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { AwaboLogo, MeepleIcon } from './Logo';
+import { downloadFile } from '../utils/downloadFile';
 
-const flyer4ImgSrc = '/images/flyer/第4回AWABOチラシ.png';
-const flyer4PdfSrc = '/images/flyer/第4回AWABOチラシ.pdf';
+const flyer5ImgSrc = '/images/flyer/flyer5.png';
+const flyer5PdfSrc = '/images/flyer/flyer5.pdf';
+const gamePickerAppUrl = 'https://muse.ai/s/gemuxuan-biapuri-xlxm6wxt8uxynxnj/bUImgNhZlLp3CsnHXL0GYwRYZBF08X_GoRZFQMRgTv0';
 
 export const InfoPage: React.FC = () => {
   useEffect(() => {
-    document.title = '阿波市ボードゲーム交流会「AWABO（あわボ！）」公式サイト | 次回1月開催予定';
+    document.title = '第5回AWABO交流会 開催案内 | 公式サイト';
   }, []);
 
   // FAQ Accordion states
@@ -82,7 +84,7 @@ export const InfoPage: React.FC = () => {
   };
 
   const handleShareSNS = (platform: 'x' | 'line' | 'facebook') => {
-    const text = '阿波市ボードゲーム交流会「AWABO（あわボ！）」第4回も32名の皆様と楽しく開催終了🎲 12月はお休みで、次回は1月に開催予定！参加費無料・申込不要・手ぶらOKです✨';
+    const text = '【第5回AWABO交流会】2027/1/24(日)13:00〜17:00 阿波市立阿波図書館にて開催決定！大人・シニア大歓迎・お一人様もお気軽にどうぞ🎲 参加費無料・申込不要・手ぶらOK！';
     const url = 'https://awa-bo.com/';
 
     let targetUrl = '';
@@ -96,6 +98,8 @@ export const InfoPage: React.FC = () => {
 
     window.open(targetUrl, '_blank', 'width=600,height=400,noopener,noreferrer');
   };
+
+  const googleCalendarUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('第5回AWABO交流会')}&dates=20270124T040000Z/20270124T080000Z&details=${encodeURIComponent('【第5回AWABO交流会 開催のお知らせ🎲】\n第5回となるAWABOの開催が決定しました！\n\n大人・シニア大歓迎！初めての方もお一人様もお気軽にどうぞ。\n「ルールがわからない」「一人で参加しても大丈夫？」という方もご安心ください。スタッフが丁寧にルールを説明します✨\n\n日時：2027年1月24日（日）13:00 〜 17:00\n場所：阿波市立阿波図書館\n参加費：無料（申込不要）\n対象：どなたでも（※小学校低学年以下は保護者同伴となります）\n\n簡単なゲームからじっくり楽しめるゲームまでたくさんご用意しております。途中参加・途中退出もOKですので、お気軽にお立ち寄りください！\n\n主催：AWABO（あわボ！）実行委員会 / 共催：阿波市立阿波図書館\n🌐 公式サイト：https://awa-bo.com/\n✉️ メール：info@awa-bo.com\n📷 Instagram：@hironanokamo')}&location=${encodeURIComponent('阿波市立阿波図書館（徳島県阿波市阿波町東原167-1）')}`;
 
   const faqData = [
     {
@@ -172,10 +176,10 @@ export const InfoPage: React.FC = () => {
               <div className="p-4 md:px-6 bg-slate-900 text-white flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-2">
                   <span className="bg-[#EAB308] text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-md tracking-wider">
-                    第4回 公式チラシ（アーカイブ）
+                    第5回 公式チラシ
                   </span>
                   <p className="font-extrabold text-xs md:text-sm">
-                    2026年11月29日(日) AWABO第4回交流会（開催終了）
+                    2027年1月24日(日) 第5回AWABO交流会
                   </p>
                 </div>
                 <button
@@ -190,8 +194,8 @@ export const InfoPage: React.FC = () => {
               {/* Flyer Image Container */}
               <div className="bg-slate-950/90 flex-1 overflow-auto flex items-center justify-center p-3 md:p-6 min-h-0">
                 <img
-                  src={flyer4ImgSrc}
-                  alt="第4回 阿波市ボードゲーム交流会 AWABO 公式チラシ"
+                  src={flyer5ImgSrc}
+                  alt="第5回 阿波市ボードゲーム交流会 AWABO 公式チラシ"
                   className="max-h-[62vh] w-auto object-contain rounded-xl shadow-2xl"
                 />
               </div>
@@ -202,24 +206,24 @@ export const InfoPage: React.FC = () => {
                   ※ ご自由にダウンロード・印刷・シェアしてご活用いただけます
                 </p>
                 <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
-                  <a
-                    href={flyer4ImgSrc}
-                    download="第4回AWABOチラシ.png"
-                    className="inline-flex items-center gap-1.5 bg-[#0D9488] hover:bg-[#0D9488]/90 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl transition shadow-sm"
+                  <button
+                    type="button"
+                    onClick={() => downloadFile(flyer5ImgSrc, '第5回AWABOチラシ.png')}
+                    className="inline-flex items-center gap-1.5 bg-[#0D9488] hover:bg-[#0D9488]/90 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl transition shadow-sm cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>画像保存(PNG)</span>
-                  </a>
-                  <a
-                    href={flyer4PdfSrc}
-                    download="第4回AWABOチラシ.pdf"
-                    className="inline-flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl transition shadow-sm"
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => downloadFile(flyer5PdfSrc, '第5回AWABOチラシ.pdf')}
+                    className="inline-flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl transition shadow-sm cursor-pointer"
                   >
                     <FileText className="w-3.5 h-3.5" />
                     <span>PDF保存</span>
-                  </a>
+                  </button>
                   <a
-                    href={flyer4ImgSrc}
+                    href={flyer5ImgSrc}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 bg-white border border-slate-300 hover:border-slate-400 text-slate-700 font-extrabold text-xs px-3.5 py-2 rounded-xl transition shadow-2xs"
@@ -339,19 +343,19 @@ export const InfoPage: React.FC = () => {
             >
               
               <div className="absolute top-0 right-0 bg-[#EAB308] text-slate-950 font-bold px-4 py-1.5 text-xs rounded-bl-2xl tracking-wider shadow">
-                次回は1月予定！
+                次回開催決定！
               </div>
 
               <div className="space-y-1">
                 <span className="text-[10px] font-extrabold uppercase text-[#0D9488] tracking-widest block">NEXT EVENT</span>
-                <h2 className="text-2xl font-black text-slate-900">次回（第5回）交流会</h2>
+                <h2 className="text-2xl font-black text-slate-900">第5回AWABO交流会</h2>
                 <p className="text-[11px] font-black text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg flex items-center gap-1.5 mt-1">
-                  <span className="text-sm shrink-0">🎍</span>
-                  <span>12月はお休み・次回は年明け1月開催予定！決まり次第お知らせします✨</span>
+                  <span className="text-sm shrink-0">🎲</span>
+                  <span>大人・シニア大歓迎！初めての方もお一人様もお気軽にどうぞ✨</span>
                 </p>
               </div>
 
-              {/* 第4回開催レポートへのリンクバナー */}
+              {/* 開催レポートへのリンクバナー */}
               <Link
                 to="/history"
                 className="block bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-teal-500/10 border border-amber-300/80 hover:border-amber-400 p-3 rounded-2xl transition group cursor-pointer shadow-2xs"
@@ -359,14 +363,14 @@ export const InfoPage: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="bg-amber-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">
-                      第4回レポート
+                      開催レポート
                     </span>
                     <p className="text-xs font-black text-slate-800">
-                      11/29は32名が参加！当日の様子を公開中
+                      第4回は32名（累計152名）が参加！
                     </p>
                   </div>
                   <span className="text-xs font-bold text-[#0D9488] flex items-center gap-1 group-hover:translate-x-1 transition shrink-0">
-                    写真・レポートを見る <ArrowRight className="w-3.5 h-3.5" />
+                    過去の様子を見る <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
               </Link>
@@ -379,45 +383,47 @@ export const InfoPage: React.FC = () => {
                   <div className="flex items-start gap-3">
                     <Calendar className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-[10px] text-slate-400 leading-none">次回開催予定</p>
+                      <p className="text-[10px] text-slate-400 leading-none">日時</p>
                       <p className="font-extrabold text-slate-900 text-sm md:text-base mt-1">
-                        2027年1月 開催予定（日程調整中）
+                        2027年1月24日（日）13:00〜17:00
                       </p>
                       <p className="text-[11px] text-slate-500 font-bold mt-0.5">
-                        ※12月はお休みです。開催決定時に配信登録でお知らせします
+                        （途中参加・途中退出OK）
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => document.getElementById('section-register')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                    className="inline-flex items-center gap-1.5 bg-[#0D9488] hover:bg-teal-700 text-white font-extrabold text-[11px] px-3.5 py-2 rounded-xl shadow-sm hover:shadow transition-all shrink-0 cursor-pointer"
+                  <a
+                    href={googleCalendarUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-[11px] px-3.5 py-2 rounded-xl shadow-sm hover:shadow transition-all shrink-0 cursor-pointer"
+                    title="Googleカレンダーに予定を追加"
                   >
-                    <Mail className="w-3.5 h-3.5 text-white" />
-                    <span>開催通知を受け取る</span>
-                  </button>
+                    <Calendar className="w-3.5 h-3.5 text-white" />
+                    <span>Googleカレンダーに追加</span>
+                    <ExternalLink className="w-3 h-3 text-blue-200" />
+                  </a>
                 </div>
 
                 {/* 場所 */}
                 <div className="flex items-start gap-3 pt-2 border-t border-slate-100">
                   <MapPin className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                   <div className="flex-1">
-                    <p className="text-[10px] text-slate-400 leading-none">開催場所</p>
-                    <p className="font-extrabold text-slate-900 mt-1">
-                      阿波市内の図書館・公民館等（調整中）
-                    </p>
-                    <p className="text-[11px] text-slate-600 mt-0.5">
-                      ※前回（第4回）は
+                    <p className="text-[10px] text-slate-400 leading-none">場所</p>
+                    <div className="mt-1">
                       <a
-                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('阿波市立市場図書館 徳島県阿波市市場町市場字上野段212-2')}`}
+                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('阿波市立阿波図書館 徳島県阿波市阿波町東原167-1')}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-bold text-[#0D9488] hover:underline ml-1 inline-flex items-center gap-0.5"
+                        className="font-extrabold text-slate-900 hover:text-[#0D9488] transition inline-flex items-center gap-1 group underline decoration-[#0D9488]/40 underline-offset-2"
+                        title="Googleマップで場所を開く"
                       >
-                        阿波市立市場図書館
-                        <ExternalLink className="w-3 h-3" />
+                        <span>阿波市立阿波図書館</span>
+                        <ExternalLink className="w-3.5 h-3.5 text-[#0D9488] group-hover:translate-x-0.5 transition" />
                       </a>
-                      で開催しました
+                    </div>
+                    <p className="text-[11px] text-slate-600 mt-0.5">
+                      徳島県阿波市阿波町東原167-1（共催：阿波市立阿波図書館）
                     </p>
                   </div>
                 </div>
@@ -436,6 +442,42 @@ export const InfoPage: React.FC = () => {
               </div>
 
             </motion.div>
+
+            {/* ボードゲーム選びアプリ 告知バナー */}
+            <motion.a
+              href={gamePickerAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3, duration: 0.5 }}
+              className="mt-4 block glass-panel bg-gradient-to-r from-teal-50/95 via-white/95 to-amber-50/95 border border-teal-300/80 hover:border-[#0D9488] shadow-md hover:shadow-lg rounded-2.5xl p-4 text-left transition group"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#0D9488] text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <Dices className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full tracking-wider">
+                        NEW!
+                      </span>
+                      <p className="font-black text-slate-900 text-xs sm:text-sm">
+                        ボードゲーム選びアプリができました！
+                      </p>
+                    </div>
+                    <p className="text-[11px] sm:text-xs text-slate-600 font-semibold mt-0.5 leading-snug">
+                      人数や気分にぴったりのゲームが見つかります。参加前の予習にもどうぞ！
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1 bg-[#0D9488] group-hover:bg-teal-700 text-white text-xs font-extrabold px-3 py-2 rounded-xl shrink-0 transition shadow-2xs">
+                  <span className="hidden sm:inline">開く</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </motion.a>
           </div>
 
         </div>
@@ -547,6 +589,42 @@ export const InfoPage: React.FC = () => {
                 </a> ではゲーム紹介シリーズも随時発信中です！
               </p>
             </div>
+
+            {/* ボードゲーム選びアプリ紹介カード */}
+            <div className="bg-gradient-to-br from-teal-50/90 via-white to-amber-50/80 border-2 border-teal-300/80 rounded-2.5xl p-4 sm:p-5 space-y-3 shadow-xs">
+              <div className="flex items-start justify-between gap-3 flex-wrap">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-[#0D9488] text-white flex items-center justify-center shrink-0 shadow-2xs">
+                    <Dices className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">
+                        NEW! 公開中
+                      </span>
+                      <span className="text-[10px] font-extrabold text-[#0D9488] uppercase tracking-wider">
+                        GAME PICKER APP
+                      </span>
+                    </div>
+                    <h3 className="font-black text-slate-900 text-sm sm:text-base mt-0.5">
+                      AWABO ボードゲーム選びアプリ
+                    </h3>
+                  </div>
+                </div>
+                <a
+                  href={gamePickerAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 bg-[#0D9488] hover:bg-teal-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition shrink-0"
+                >
+                  <span>アプリでゲームを探す</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
+                「どのゲームで遊ぼうかな？」「人数や気分に合うゲームを知りたい！」というときにぴったりのアプリができました。当日どんなゲームがあるか見てみたい方や、事前におすすめをチェックしたい方もぜひお試しください！
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -568,35 +646,35 @@ export const InfoPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* 第4回終了＆次回1月予定 Banner */}
+              {/* 第5回 開催告知 Banner */}
               <div className="bg-amber-50/90 border-2 border-amber-400/90 rounded-2.5xl p-5 md:p-6 text-left space-y-3 shadow-xs">
                 <div className="flex items-center gap-2 text-amber-900 font-black text-base md:text-lg">
                   <span className="text-2xl">🎲</span>
-                  <span>【第4回ありがとうございました＆次回1月開催のお知らせ】</span>
+                  <span>【第5回AWABO交流会 開催のお知らせ】</span>
                 </div>
                 <div className="text-slate-800 text-xs md:text-sm font-bold leading-relaxed space-y-2">
                   <p>
-                    11月29日(日)の第4回AWABOも、32名の皆様にお越しいただき無事に終了いたしました！ありがとうございました😊
+                    2027年最初となる第5回AWABOの開催が決定しました！今回は阿波市立阿波図書館との共催で開催いたします。
                   </p>
                   <p>
-                    初心者の方からボードゲーム好きの方まで、どなたでも気軽に楽しめる交流会です。「ルールがわからない」「一人で参加しても大丈夫？」という方も、スタッフや参加者の皆で分かりやすくルールを説明しながら遊びます✨
+                    大人・シニアの方も大歓迎！新しい趣味を見つけたい方、地域でのつながりを増やしたい方、楽しく頭の体操をしたい方におすすめです。初めての方もお一人様もお気軽にどうぞ✨
                   </p>
                   <p className="bg-amber-200/80 text-amber-950 p-2.5 rounded-xl border border-amber-300 font-black text-xs md:text-sm">
-                    12月はお休みとなり、年内は第4回が最後でした。次は年明け1月に開催予定です！開催決定のお知らせは配信登録やInstagramでお届けします。
+                    ルール説明します・途中参加・途中退出OK！簡単なゲームからじっくり楽しめるゲームまでたくさんご用意してお待ちしております！
                   </p>
                 </div>
               </div>
 
               <div className="text-xs md:text-sm text-slate-600 font-semibold leading-relaxed bg-teal-50/50 p-4 rounded-2xl border border-teal-100/40 space-y-1.5">
                 <p>
-                  これまで第1回40名、第2回46名、第3回34名、第4回32名（累計152名）の皆様にご来場いただいております！（
+                  これまで第1回40名、第2回46名、第3回34名、第4回32名（累計152名）の皆様にご来場いただき大盛況でした！（
                   <Link to="/history" className="text-[#0D9488] font-black underline underline-offset-2 hover:text-teal-800">
                     第4回・過去の開催レポート・履歴一覧はこちら
                   </Link>
                   ）
                 </p>
                 <p>
-                  次回（1月開催予定）の日程・会場は決まり次第、当ページと配信登録・Instagramにてお知らせいたします！
+                  第5回AWABO交流会は<strong>「阿波市立阿波図書館」</strong>（共催）にて開催いたします！
                 </p>
               </div>
 
@@ -612,32 +690,30 @@ export const InfoPage: React.FC = () => {
                       会場
                     </div>
                     <div className="space-y-1 flex-1">
-                      <p className="font-extrabold text-slate-900 text-base">
-                        阿波市内の図書館・公民館等を予定
-                      </p>
-                      <p className="text-slate-600 text-xs leading-relaxed">
-                        参考：前回（第4回）は
+                      <div>
                         <a
-                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('阿波市立市場図書館 徳島県阿波市市場町市場字上野段212-2')}`}
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('阿波市立阿波図書館 徳島県阿波市阿波町東原167-1')}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-extrabold text-[#0D9488] hover:underline mx-1 inline-flex items-center gap-0.5"
+                          className="font-extrabold text-slate-900 hover:text-[#0D9488] text-base inline-flex items-center gap-1.5 group underline decoration-[#0D9488]/40 underline-offset-2 transition"
                           title="Googleマップで場所を開く"
                         >
-                          <span>阿波市立市場図書館</span>
-                          <ExternalLink className="w-3 h-3" />
+                          <span>阿波市立阿波図書館</span>
+                          <ExternalLink className="w-4 h-4 text-[#0D9488] group-hover:translate-x-0.5 transition" />
                         </a>
-                        （徳島県阿波市市場町市場字上野段212-2）で開催しました。
+                      </div>
+                      <p className="text-slate-600 text-sm">
+                        徳島県阿波市阿波町東原167-1
                       </p>
                       <div className="flex flex-wrap items-center gap-2 pt-1">
                         <a
-                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('阿波市立市場図書館 徳島県阿波市市場町市場字上野段212-2')}`}
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('阿波市立阿波図書館 徳島県阿波市阿波町東原167-1')}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-extrabold px-2.5 py-1 rounded-xl shadow-2xs transition"
                         >
                           <MapPin className="w-3.5 h-3.5 text-emerald-700" />
-                          <span>市場図書館マップ（参考）</span>
+                          <span>Googleマップで開く</span>
                           <ExternalLink className="w-3 h-3 text-emerald-600" />
                         </a>
                         <span className="text-[10px] bg-slate-100 text-slate-600 border border-slate-200 font-bold px-2.5 py-1 rounded-xl">
@@ -687,6 +763,18 @@ export const InfoPage: React.FC = () => {
                       <p className="text-slate-500 text-xs mt-0.5 leading-relaxed">
                         ルールが簡単なゲームや短時間で盛り上がるゲームをたくさんご用意してお待ちしております。他の方に遊んでもらいたいお気に入りボードゲームの持ち寄りも大歓迎！
                       </p>
+                      <p className="text-xs mt-1.5">
+                        <a
+                          href={gamePickerAppUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[#0D9488] hover:text-teal-800 font-extrabold underline underline-offset-2"
+                        >
+                          <Dices className="w-3.5 h-3.5 shrink-0" />
+                          <span>遊ぶゲームに迷ったら「ボードゲーム選びアプリ」もチェック！</span>
+                          <ExternalLink className="w-3 h-3 shrink-0" />
+                        </a>
+                      </p>
                     </div>
                   </div>
 
@@ -695,9 +783,9 @@ export const InfoPage: React.FC = () => {
                 {/* Right Column (Flyer Showcase) */}
                 <div className="md:col-span-5 space-y-3 flex flex-col items-center border-t border-slate-100 md:border-t-0 pt-5 md:pt-0">
                   <div className="w-full flex items-center justify-between">
-                    <p className="text-slate-500 text-xs font-black">第4回 開催記録</p>
-                    <span className="bg-slate-200 text-slate-700 text-[10px] font-black px-2 py-0.5 rounded-full">
-                      開催終了
+                    <p className="text-slate-500 text-xs font-black">第5回 公式チラシ</p>
+                    <span className="bg-amber-500/15 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-full border border-amber-300/60 flex items-center gap-1">
+                      <Sparkles className="w-3 h-3 text-amber-500" /> 最新告知
                     </span>
                   </div>
 
@@ -709,8 +797,8 @@ export const InfoPage: React.FC = () => {
                       title="クリックして拡大表示"
                     >
                       <img
-                        src={flyer4ImgSrc}
-                        alt="第4回 阿波市ボードゲーム交流会 AWABO 公式チラシ"
+                        src={flyer5ImgSrc}
+                        alt="第5回 阿波市ボードゲーム交流会 AWABO 公式チラシ"
                         className="w-full h-auto object-cover group-hover:scale-105 transition duration-300"
                       />
                       <div className="absolute inset-0 bg-slate-950/30 opacity-0 group-hover:opacity-100 transition duration-200 flex items-center justify-center backdrop-blur-[2px]">
@@ -723,39 +811,32 @@ export const InfoPage: React.FC = () => {
 
                     <div className="space-y-1 text-left">
                       <p className="font-black text-slate-900 text-xs flex items-center gap-1">
-                        <span>第4回 AWABO 公式チラシ</span>
+                        <span>第5回 AWABO 公式チラシ</span>
                       </p>
                       <p className="text-[11px] text-slate-500 leading-tight">
-                        2026年11月29日(日) 開催終了・32名来場
+                        2027年1月24日(日) 開催告知
                       </p>
                     </div>
 
                     {/* Direct Action Buttons */}
                     <div className="space-y-2 pt-1 w-full">
-                      <Link
-                        to="/history"
-                        className="w-full inline-flex items-center justify-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl transition shadow-sm"
-                      >
-                        <History className="w-3.5 h-3.5 shrink-0" />
-                        <span>第4回レポート・写真を見る</span>
-                      </Link>
-                      <a
-                        href={flyer4ImgSrc}
-                        download="第4回AWABOチラシ.png"
+                      <button
+                        type="button"
+                        onClick={() => downloadFile(flyer5ImgSrc, '第5回AWABOチラシ.png')}
                         className="w-full inline-flex items-center justify-center gap-2 bg-[#0D9488] hover:bg-[#0D9488]/90 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl transition shadow-sm cursor-pointer active:scale-98"
                       >
                         <Download className="w-3.5 h-3.5 shrink-0" />
                         <span>チラシ画像(PNG)を保存</span>
-                      </a>
+                      </button>
 
-                      <a
-                        href={flyer4PdfSrc}
-                        download="第4回AWABOチラシ.pdf"
+                      <button
+                        type="button"
+                        onClick={() => downloadFile(flyer5PdfSrc, '第5回AWABOチラシ.pdf')}
                         className="w-full inline-flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl transition shadow-sm cursor-pointer active:scale-98"
                       >
                         <FileText className="w-3.5 h-3.5 shrink-0" />
                         <span>チラシPDFを保存</span>
-                      </a>
+                      </button>
                       
                       <div className="grid grid-cols-2 gap-2">
                         <button
@@ -766,7 +847,7 @@ export const InfoPage: React.FC = () => {
                           <span>拡大表示</span>
                         </button>
                         <a
-                          href={flyer4ImgSrc}
+                          href={flyer5ImgSrc}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-1 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-extrabold text-[11px] py-1.5 px-2 rounded-xl transition shadow-2xs cursor-pointer"
@@ -839,7 +920,7 @@ export const InfoPage: React.FC = () => {
                       <span>途中参加・途中退出OK</span>
                     </p>
                     <p className="text-slate-600 text-xs leading-relaxed">
-                      開催時間中なら、ご都合のいい時間だけふらっと参加できます。
+                      開催時間中（13:00〜17:00）なら、ご都合のいい時間だけふらっと参加できます。
                     </p>
                   </div>
                 </div>
@@ -997,14 +1078,14 @@ export const InfoPage: React.FC = () => {
       <section id="section-access" className="scroll-mt-28 max-w-4xl mx-auto">
         <div className="rounded-3xl md:rounded-3.5xl overflow-hidden border-2 border-slate-200/90 shadow-md h-80 sm:h-96 md:h-[420px] relative bg-slate-100">
           <iframe 
-            src={`https://maps.google.com/maps?q=${encodeURIComponent('徳島県阿波市市場町市場字上野段212-2 阿波市立市場図書館')}&t=&z=16&ie=UTF8&iwloc=&output=embed`}
+            src={`https://maps.google.com/maps?q=${encodeURIComponent('徳島県阿波市阿波町東原167-1 阿波市立阿波図書館')}&t=&z=16&ie=UTF8&iwloc=&output=embed`}
             width="100%" 
             height="100%" 
             style={{ border: 0 }} 
             allowFullScreen={true} 
             loading="lazy" 
             referrerPolicy="no-referrer-when-downgrade"
-            title="阿波市立市場図書館（Googleマップ）"
+            title="阿波市立阿波図書館（Googleマップ）"
             className="w-full h-full"
           />
         </div>

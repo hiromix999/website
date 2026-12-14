@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Instagram, Mail } from 'lucide-react';
+import { Instagram, Mail, ExternalLink } from 'lucide-react';
 import { AwaboLogo } from './Logo';
 
 export const Footer: React.FC = () => {
@@ -95,6 +95,17 @@ export const Footer: React.FC = () => {
                 >
                   <span>✨ 配信登録（お知らせ配信）</span>
                 </Link>
+              </li>
+              <li>
+                <a
+                  href="https://muse.ai/s/gemuxuan-biapuri-xlxm6wxt8uxynxnj/bUImgNhZlLp3CsnHXL0GYwRYZBF08X_GoRZFQMRgTv0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-teal-400 hover:text-teal-300 font-bold transition cursor-pointer text-left inline-flex items-center gap-1"
+                >
+                  <span>🎲 ボードゲーム選びアプリ</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </a>
               </li>
             </ul>
           </div>
