@@ -566,11 +566,17 @@ export const InfoPage: React.FC = () => {
             </div>
 
             {/* 遊べるゲームの例 */}
-            <div className="pt-2 space-y-2">
+            <div className="pt-2 space-y-2.5">
               <p className="text-xs font-black text-slate-900 flex items-center gap-1.5">
                 <span>🎲 遊べるゲームの例：</span>
               </p>
               <div className="flex flex-wrap gap-2">
+                <span className="inline-flex items-center gap-1.5 bg-amber-50 text-amber-950 border border-amber-300 text-xs font-black px-3 py-1 rounded-xl shadow-2xs">
+                  <span className="bg-amber-400 text-slate-950 text-[10px] font-black px-1.5 py-0.5 rounded-full">
+                    NEW
+                  </span>
+                  <span>ツメコミ引っ越しセンター</span>
+                </span>
                 {['ドブル', 'アルゴ', 'ディクシット', 'ラミィキューブ', 'キングドミノ'].map((game) => (
                   <span 
                     key={game} 
@@ -583,7 +589,10 @@ export const InfoPage: React.FC = () => {
                   ほか多数！
                 </span>
               </div>
-              <p className="text-xs text-slate-500 pt-1">
+              <div className="bg-amber-50/70 border border-amber-200/90 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 font-bold leading-relaxed">
+                🆕 新しいボードゲーム<strong>「ツメコミ引っ越しセンター」</strong>が仲間入りしました！次回の第5回AWABO交流会でも遊べますので、ぜひお楽しみに📦✨
+              </div>
+              <p className="text-xs text-slate-500 pt-0.5">
                 ※ <a href="https://www.instagram.com/hironanokamo/" target="_blank" rel="noopener noreferrer" className="text-rose-600 font-bold hover:underline inline-flex items-center gap-1">
                   <Instagram className="w-3.5 h-3.5" /> Instagram
                 </a> ではゲーム紹介シリーズも随時発信中です！
@@ -659,6 +668,9 @@ export const InfoPage: React.FC = () => {
                   <p>
                     大人・シニアの方も大歓迎！新しい趣味を見つけたい方、地域でのつながりを増やしたい方、楽しく頭の体操をしたい方におすすめです。初めての方もお一人様もお気軽にどうぞ✨
                   </p>
+                  <p>
+                    🆕 新たなボードゲーム<strong>「ツメコミ引っ越しセンター」</strong>も仲間入りしました！
+                  </p>
                   <p className="bg-amber-200/80 text-amber-950 p-2.5 rounded-xl border border-amber-300 font-black text-xs md:text-sm">
                     ルール説明します・途中参加・途中退出OK！簡単なゲームからじっくり楽しめるゲームまでたくさんご用意してお待ちしております！
                   </p>
@@ -674,16 +686,41 @@ export const InfoPage: React.FC = () => {
                   ）
                 </p>
                 <p>
-                  第5回AWABO交流会は<strong>「阿波市立阿波図書館」</strong>（共催）にて開催いたします！
+                  第5回AWABO交流会は<strong>2027年1月24日（日）13:00〜17:00</strong>、<strong>「阿波市立阿波図書館」</strong>（共催）にて開催いたします！
                 </p>
               </div>
 
               {/* 2-Column Grid for Table entries and Flyer Status */}
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
                 
-                {/* Left Column (Table entries - streamlined without duplicating hero date/calendar/fee) */}
+                {/* Left Column (Table entries) */}
                 <div className="md:col-span-7 space-y-5">
                   
+                  {/* Item 0 (日時) */}
+                  <div className="flex items-start gap-4">
+                    <div className="bg-rose-500/20 text-rose-800 font-black text-xs px-3 py-1 rounded-lg shrink-0 mt-0.5 w-16 text-center">
+                      日時
+                    </div>
+                    <div className="space-y-1.5 flex-1">
+                      <p className="font-extrabold text-slate-900 text-base">
+                        2027年1月24日（日）13:00〜17:00
+                      </p>
+                      <p className="text-slate-500 text-xs">
+                        （途中参加・途中退出OK）
+                      </p>
+                      <a
+                        href={googleCalendarUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-[11px] px-3 py-1.5 rounded-xl shadow-2xs transition cursor-pointer"
+                      >
+                        <Calendar className="w-3.5 h-3.5 text-white" />
+                        <span>Googleカレンダーに追加</span>
+                        <ExternalLink className="w-3 h-3 text-blue-200" />
+                      </a>
+                    </div>
+                  </div>
+
                   {/* Item 1 (場所・駐車場) */}
                   <div className="flex items-start gap-4">
                     <div className="bg-emerald-500/20 text-emerald-800 font-black text-xs px-3 py-1 rounded-lg shrink-0 mt-0.5 w-16 text-center">
